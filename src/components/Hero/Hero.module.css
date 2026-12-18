@@ -1,5 +1,14 @@
 .hero {
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  padding: 0 !important;
+  margin-top: 60px;
+}
+
+.overlay {
   padding: 64px 0;
+  background-color: rgba(0, 0, 0, 0.5);
   @media (min-width: 768px) {
     padding: 80px 0;
   }

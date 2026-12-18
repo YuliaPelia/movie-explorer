@@ -11,6 +11,11 @@
   padding: 18px 0 18px;
   background: rgba(0, 0, 0, 0.5);
   backdrop-filter: blur(12px);
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 99999;
+  width: 100%;
 }
 
 .logo {
