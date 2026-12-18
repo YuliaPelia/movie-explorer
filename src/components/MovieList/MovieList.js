@@ -40,7 +40,13 @@ export default class MovieList extends Component {
   };
 
   render() {
-    const { movies, favoriteMoviesCounterToggle, favoriteMoviesIds = [] } = this.props;
+    const {
+      movies,
+      favoriteMoviesCounterToggle,
+      favoriteMoviesIds = [],
+    } = this.props;
+    console.log(movies);
+
     return (
       <>
         <div className="container">
@@ -63,7 +69,7 @@ export default class MovieList extends Component {
         {this.state.selectedMovie && (
           <ModalWindow
             {...this.state.selectedMovie}
-            onClose={this.closeModal} 
+            onClose={this.closeModal}
           />
         )}
       </>

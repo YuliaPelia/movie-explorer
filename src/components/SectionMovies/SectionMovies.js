@@ -9,7 +9,12 @@ export default function SectionMovies({ title, description, link, children }) {
           <h2>{title}</h2>
           {description && <p>{description}</p>}
           {link && (
-            <a className={styles.link} target="_blank" href={link.href}>
+            <a
+              className={styles.link}
+              target="_blank"
+              href={link.href}
+              rel="noreferrer"
+            >
               {link.text} <FaArrowRightLong className={styles["link-icon"]} />
             </a>
           )}{" "}

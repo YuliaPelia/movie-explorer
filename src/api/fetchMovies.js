@@ -51,3 +51,13 @@ export const getAllMovies = async () => {
     makeMovieFormat(movie, genresList.genres),
   );
 };
+
+export const searchMovies = async (searchQuery) => {
+  const [movies, genresList] = await Promise.all([
+    request("search/movie", { language: "uk-UA", page: 1, query: searchQuery }),
+    request("genre/movie/list", { language: "uk-UA" }),
+  ]);
+  return movies.results.map((movie) =>
+    makeMovieFormat(movie, genresList.genres),
+  );
+};

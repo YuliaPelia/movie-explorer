@@ -6,7 +6,7 @@ import breakIcon from "../../assets/images/brokenimage.png";
 
 export default class ModalCard extends Component {
   render() {
-    const { name, description, type, release, genre, rating, image } =
+    const { title, overview, type, release, genres, vote_average, image } =
       this.props;
     return (
       <div className={styles.backdrop}>
@@ -15,7 +15,7 @@ export default class ModalCard extends Component {
             <img
               className={styles.image}
               src={image}
-              alt={name}
+              alt={title}
               onError={(e) => {
                 e.currentTarget.src = breakIcon;
               }}
@@ -28,27 +28,29 @@ export default class ModalCard extends Component {
                 {type === "cartoon" ? "мультфільм" : "фільм"}
               </span>
             )}
-            {name && <h3 className={styles.title}>{name}</h3>}
+            {title && <h3 className={styles.title}>{title}</h3>}
             <div className={styles.meta}>
-              {rating && (
-                <span className={styles.rating}>
+              {vote_average && (
+                <span className={styles.vote_average}>
                   <FaStar className={styles.star} />
-                  {rating}
+                  {vote_average.toFixed(1)}
                 </span>
               )}
               {release && <span className={styles.release}>{release}</span>}
             </div>
 
             <ul className={styles.genres}>
-              {genre &&
-                genre.map((item, index) => (
-                  <li key={index} className={styles.genre}>
-                    {item}
+              {genres &&
+                genres.map((item, index) => (
+                  <li key={index} className={styles.genres}>
+                    {item.name}
                   </li>
                 ))}
             </ul>
 
-            {description && <p className={styles.description}>{description}</p>}
+            <p className={styles.description}>
+              {overview ? overview : "На даний момент опису немає"}
+            </p>
           </div>
 
           <button className={styles.close} onClick={this.props.onClose}>

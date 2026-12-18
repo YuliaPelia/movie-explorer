@@ -12,6 +12,8 @@ import UserDetailButton from "./components/UserDetailButton/UserDetailButton.js"
 import SectionMovies from "./components/SectionMovies/SectionMovies.js";
 import AddMovieForm from "./components/Forms/AddMovieForm.js";
 import React from "react";
+import { getAllMovies, searchMovies } from "./api/fetchMovies.js";
+import { debounce } from "lodash";
 
 // function App() {
 //   const accaunt = { name: "Alex", online: true };
@@ -187,11 +189,16 @@ class App extends Component {
       online: true,
     },
     favoriteMoviesCounter: [],
-    movies: data.movies,
+    movies: [],
     searchQuery: "",
     movieListDB: [],
     error: "",
   };
+
+  async componentDidMount() {
+    const movies = await getAllMovies();
+    this.setState({ movies });
+  }
 
   favoriteMoviesCounterToggle = (value) => {
     console.log(value);
@@ -212,18 +219,23 @@ class App extends Component {
     );
   };
 
-  getVisibleMovies = () => {
+  getVisibleMovies = async () => {
     const query = this.state.searchQuery.trim().toLowerCase();
 
     if (query === "") {
       return this.state.movies;
     } else {
-      console.log("getVisibleMovies");
-      return this.state.movies.filter((movie) =>
-        movie.name.toLowerCase().includes(query),
-      );
+      const foundMovies = await searchMovies(query);
+      this.setState({ movies: foundMovies });
+      // return this.state.movies.filter((movie) =>
+      //   movie.name.toLowerCase().includes(query),
+      // );
     }
   };
+
+  debouncedSearch = debounce(() => {
+   this.handleSearchChange()
+  }, 10000)
 
   scroleToPopularMovies = () => {
     this.popularMoviesRef.current?.scrollIntoView({
@@ -245,22 +257,6 @@ class App extends Component {
       return { movies: [...prevState.movies, movie] };
     });
   };
-
-  componentDidMount() {
-    const options = {
-      method: "GET",
-      headers: {
-        accept: "application/json",
-        Authorization:
-          "Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiIwZmRmZWMxOGZhMTNmMDA4MjUyNzgwYTg5ZTdmOGE5ZCIsIm5iZiI6MTc4NDkwOTE2Mi4zNiwic3ViIjoiNmE2MzhkNmEwZmU0ZTI3Y2QzMDc2MDdkIiwic2NvcGVzIjpbImFwaV9yZWFkIl0sInZlcnNpb24iOjF9.4lfM62YH-6xuNSOozWEfRCPXMP7w6bxYOyzKVmw9bOA",
-      },
-    };
-
-    fetch("https://api.themoviedb.org/3/account/23482999/lists?page=1", options)
-      .then((res) => res.json())
-      .then((res) => console.log(res))
-      .catch((err) => console.error(err));
-  }
 
   render() {
     const favoriteMoviesIds = this.state.favoriteMoviesCounter.map(
@@ -289,13 +285,13 @@ class App extends Component {
         >
           <MovieList
             favoriteMoviesCounterToggle={this.favoriteMoviesCounterToggle}
-            movies={visibleMovies}
+            movies={this.state.movies}
             favoriteMoviesIds={favoriteMoviesIds}
-          ></MovieList> 
+          ></MovieList>
         </SectionMovies>
 
         {/* <Trending /> */}
-        <SectionMovies
+        {/* <SectionMovies
           title="Favorite Movies"
           description={"Movies you've saved for later"}
         >
@@ -304,7 +300,7 @@ class App extends Component {
             movies={this.state.favoriteMoviesCounter}
             favoriteMoviesIds={favoriteMoviesIds}
           ></MovieList>
-        </SectionMovies>
+        </SectionMovies> */}
 
         {/* <SectionMovies title="Trending Now">
           <TrendingList movies={this.state.movies}></TrendingList>

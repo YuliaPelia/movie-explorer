@@ -1,9 +1,6 @@
 import { Component } from "react";
 import Hero from "../Hero/Hero";
-import brokenIcon from "../../assets/images/brokenimage.png";
 import { getPopularMovie } from "../../api/fetchMovies";
-const TOKEN = process.env.REACT_APP_TMDB_TOKEN;
-const IMAGE_URL = "https://image.tmdb.org/t/p/w500";
 
 export default class FeaturedMovie extends Component {
   state = {
