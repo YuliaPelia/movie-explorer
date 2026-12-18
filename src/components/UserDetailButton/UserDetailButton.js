@@ -1,4 +1,3 @@
-import { act } from "react";
 import Profile from "../Profile/Profile";
 import styles from "./UserDetailButton.module.css";
 
