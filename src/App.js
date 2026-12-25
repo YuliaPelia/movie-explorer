@@ -1,6 +1,6 @@
 import Header from "./components/Header/Header.js";
 import Profile from "./components/Profile/Profile";
-import data from "./data/data.json";
+// import data from "./data/data.json";
 import SearchInput from "./components/SearchInput/SearchInput";
 import MovieList from "./components/MovieList/MovieList.js";
 import { Component } from "react";
@@ -263,7 +263,7 @@ class App extends Component {
       (movie) => movie.id,
     );
 
-    const visibleMovies = this.getVisibleMovies();
+    // const visibleMovies = this.getVisibleMovies();
 
     return (
       <div className="layout">
