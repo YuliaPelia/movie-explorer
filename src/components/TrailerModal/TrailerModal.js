@@ -75,7 +75,7 @@ export default class TrailerModal extends Component {
     const { movie, onClose } = this.props;
 
     return (
-      <Modal titleId="trailer-title" wide onClose={onClose}>
+      <Modal titleId="trailer-title" size="wide" onClose={onClose}>
         <h2 id="trailer-title" className={styles.title}>
           {movie.title}
         </h2>

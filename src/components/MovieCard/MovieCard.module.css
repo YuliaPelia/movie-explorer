@@ -1,5 +1,23 @@
 .card {
   position: relative;
+  animation: appear 0.4s ease-out backwards;
+}
+
+/* Нові картки з'являються хвилею зліва направо */
+.card:nth-child(5n + 2) {
+  animation-delay: 0.05s;
+}
+
+.card:nth-child(5n + 3) {
+  animation-delay: 0.1s;
+}
+
+.card:nth-child(5n + 4) {
+  animation-delay: 0.15s;
+}
+
+.card:nth-child(5n + 5) {
+  animation-delay: 0.2s;
 }
 
 .poster {
@@ -8,16 +26,20 @@
   overflow: hidden;
   border-radius: 10px;
   background: var(--color-surface);
+  transition:
+    box-shadow var(--transition-fast),
+    scale var(--transition-fast);
+}
+
+.card:has(.open:active) .poster {
+  scale: 0.98;
 }
 
 .image {
   width: 100%;
   height: 100%;
   object-fit: cover;
-}
-
-.card:hover .image {
-  filter: brightness(1.12);
+  transition: scale var(--transition-slow);
 }
 
 .tabs {
@@ -52,6 +74,7 @@
   font-weight: 600;
   font-size: 16px;
   line-height: 1.3;
+  transition: color var(--transition-fast);
 }
 
 .open {
@@ -122,10 +145,9 @@
   font-size: 18px;
   color: #fff;
   background: rgba(7, 9, 26, 0.72);
-}
-
-.favorite:hover {
-  background: var(--color-bg);
+  transition:
+    color var(--transition-fast),
+    background-color var(--transition-fast);
 }
 
 .favorite[aria-pressed="true"] {
@@ -133,9 +155,58 @@
 }
 
 .favorite svg {
-  transition: transform 0.15s ease-out;
+  transition: scale var(--transition-fast);
 }
 
 .favorite:active svg {
-  transform: scale(0.8);
+  scale: 0.75;
+}
+
+/* :focus, щоб серце "билося" лише після кліку, а не при кожній появі картки */
+.favorite[aria-pressed="true"]:focus svg {
+  animation: beat 0.4s ease-out;
+}
+
+@media (hover: hover) {
+  .card:hover .poster {
+    box-shadow:
+      0 0 0 2px var(--color-accent-light),
+      0 12px 32px rgba(124, 58, 237, 0.4);
+  }
+
+  .card:hover .title {
+    color: var(--color-accent-light);
+  }
+
+  .favorite:hover {
+    color: var(--color-heart);
+    background: var(--color-bg);
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .card:hover .image {
+    scale: 1.06;
+  }
+
+  .favorite:hover:not(:active) svg {
+    scale: 1.2;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    scale: 0.94;
+  }
+}
+
+@keyframes beat {
+  30% {
+    scale: 1.5;
+  }
+
+  60% {
+    scale: 0.9;
+  }
 }

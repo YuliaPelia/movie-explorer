@@ -93,10 +93,19 @@ button {
   font-weight: 600;
   color: var(--color-text);
   background: var(--color-surface);
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast),
+    scale var(--transition-fast);
 }
 
-.button:hover {
-  background: var(--color-surface-raised);
+.button svg {
+  transition: scale var(--transition-fast);
+}
+
+.button:active:not([aria-disabled="true"]) {
+  scale: 0.96;
 }
 
 .button-primary {
@@ -105,8 +114,53 @@ button {
   background: var(--color-accent);
 }
 
-.button-primary:hover {
-  background: var(--color-accent-hover);
+/* Лише для пристроїв з курсором: на телефоні hover "залипає" після дотику */
+@media (hover: hover) {
+  .button:hover {
+    border-color: var(--color-accent-light);
+    background: var(--color-surface-raised);
+  }
+
+  .button-primary:hover {
+    border-color: transparent;
+    background: var(--color-accent-hover);
+    box-shadow: 0 6px 24px rgba(124, 58, 237, 0.55);
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .button:hover svg {
+    scale: 1.2;
+  }
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+  align-content: end;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.field input {
+  width: 100%;
+  height: 48px;
+  padding: 0 14px;
+  border: 1px solid #5d68a8;
+  border-radius: 10px;
+  font-weight: 400;
+  font-size: 16px;
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+.field input::placeholder {
+  color: #7f8bb3;
+  opacity: 1;
+}
+
+.field input:user-invalid {
+  border-color: var(--color-heart);
 }
 
 .message {
@@ -115,6 +169,19 @@ button {
   align-items: center;
   gap: 16px;
   color: var(--color-muted);
+}
+
+.load-more {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  margin-top: 40px;
+  color: var(--color-muted);
+}
+
+.button[aria-disabled="true"] {
+  opacity: 0.6;
+  cursor: progress;
 }
 
 @media (min-width: 768px) {

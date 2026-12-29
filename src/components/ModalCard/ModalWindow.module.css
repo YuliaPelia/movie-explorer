@@ -58,6 +58,13 @@
   color: #d5daf0;
 }
 
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 6px;
+}
+
 @media (min-width: 600px) {
   .layout {
     grid-template-columns: 240px 1fr;

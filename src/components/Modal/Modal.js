@@ -32,12 +32,12 @@ export default class Modal extends Component {
   };
 
   render() {
-    const { titleId, wide, onClose, children } = this.props;
+    const { titleId, size = "modal", onClose, children } = this.props;
 
     return (
       <dialog
         ref={this.dialogRef}
-        className={wide ? styles.wide : styles.modal}
+        className={styles[size]}
         closedby="any"
         aria-labelledby={titleId}
         onClose={onClose}

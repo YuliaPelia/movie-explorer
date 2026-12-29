@@ -60,10 +60,6 @@
   color: var(--color-star);
 }
 
-.heart {
-  color: var(--color-heart);
-}
-
 .description {
   display: -webkit-box;
   -webkit-box-orient: vertical;

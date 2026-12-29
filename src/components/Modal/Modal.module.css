@@ -23,6 +23,11 @@
   width: min(1000px, 100% - 32px, (100dvh - 120px) * 16 / 9);
 }
 
+.narrow {
+  composes: modal;
+  width: min(420px, 100% - 32px);
+}
+
 .close {
   position: absolute;
   top: 12px;
@@ -37,10 +42,29 @@
   font-size: 24px;
   color: var(--color-text);
   background: transparent;
+  transition:
+    background-color var(--transition-fast),
+    scale var(--transition-fast);
 }
 
-.close:hover {
-  background: var(--color-surface-raised);
+.close svg {
+  transition: rotate var(--transition-fast);
+}
+
+.close:active {
+  scale: 0.9;
+}
+
+@media (hover: hover) {
+  .close:hover {
+    background: var(--color-surface-raised);
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .close:hover svg {
+    rotate: 90deg;
+  }
 }
 
 @keyframes open {

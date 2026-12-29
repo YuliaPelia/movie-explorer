@@ -1,0 +1,66 @@
+.content {
+  display: grid;
+  gap: 16px;
+  padding: 24px;
+}
+
+.title {
+  padding-right: 44px;
+  font-size: 28px;
+  line-height: 1.15;
+}
+
+.reason {
+  color: var(--color-muted);
+}
+
+.form {
+  display: grid;
+  gap: 16px;
+}
+
+.password {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+}
+
+.password label {
+  width: 100%;
+}
+
+.textButton {
+  padding: 4px 0;
+  border: none;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--color-accent-light);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  background: none;
+  transition: color var(--transition-fast);
+}
+
+.textButton[aria-pressed="true"] {
+  color: var(--color-text);
+}
+
+.error {
+  font-size: 14px;
+  color: #ff8fa3;
+}
+
+.switch {
+  font-size: 14px;
+}
+
+.note {
+  font-size: 13px;
+  color: var(--color-muted);
+}
+
+@media (hover: hover) {
+  .textButton:hover {
+    color: var(--color-text);
+  }
+}

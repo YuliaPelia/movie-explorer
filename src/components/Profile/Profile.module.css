@@ -2,6 +2,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
+  min-width: 0;
 }
 
 .profile {
@@ -30,12 +31,9 @@
 }
 
 .name {
+  overflow: hidden;
+  max-width: 160px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
   font-weight: 500;
-}
-
-/* У шапці на телефоні місця вистачає лише на аватар */
-@media (max-width: 767px) {
-  header .name {
-    display: none;
-  }
 }

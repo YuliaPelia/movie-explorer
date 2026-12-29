@@ -1,6 +1,5 @@
 import { Component } from "react";
 import SectionMovies from "../SectionMovies/SectionMovies";
-import ModalWindow from "../ModalCard/ModalWindow";
 import TrendingCard from "./TrendingCard";
 import { getTrendingMovies } from "../../api/fetchMovies";
 import styles from "./TrendingMovies.module.css";
@@ -10,7 +9,6 @@ const MOVIES_COUNT = 3;
 export default class TrendingMovies extends Component {
   state = {
     movies: [],
-    selectedMovie: null,
     isLoading: true,
     error: false,
   };
@@ -31,14 +29,6 @@ export default class TrendingMovies extends Component {
       console.error(err);
       this.setState({ error: true, isLoading: false });
     }
-  };
-
-  openModal = (movie) => {
-    this.setState({ selectedMovie: movie });
-  };
-
-  closeModal = () => {
-    this.setState({ selectedMovie: null });
   };
 
   renderMovies() {
@@ -69,7 +59,7 @@ export default class TrendingMovies extends Component {
           <TrendingCard
             key={movie.id}
             movie={movie}
-            onOpenMovie={this.openModal}
+            onOpenMovie={this.props.onOpenMovie}
           />
         ))}
       </ul>
@@ -77,14 +67,9 @@ export default class TrendingMovies extends Component {
   }
 
   render() {
-    const { selectedMovie } = this.state;
-
     return (
       <SectionMovies id="trending" icon="🔥" title="Trending now" divided>
         {this.renderMovies()}
-        {selectedMovie && (
-          <ModalWindow movie={selectedMovie} onClose={this.closeModal} />
-        )}
       </SectionMovies>
     );
   }

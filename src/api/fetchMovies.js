@@ -45,18 +45,30 @@ const makeMovieFormat = (movie, genres) => ({
   genres: genres.filter((genre) => movie.genre_ids.includes(genre.id)),
 });
 
-const fetchMovies = async (endpoint, params) => {
-  const [movies, genres] = await Promise.all([
+// TMDB не віддає сторінки після 500-ї
+const MAX_PAGE = 500;
+
+const fetchPage = async (endpoint, params) => {
+  const [data, genres] = await Promise.all([
     request(endpoint, { page: 1, ...params }),
     getGenres(),
   ]);
-  return movies.results.map((movie) => makeMovieFormat(movie, genres));
+  return {
+    movies: data.results.map((movie) => makeMovieFormat(movie, genres)),
+    page: data.page,
+    hasMore: data.page < Math.min(data.total_pages, MAX_PAGE),
+  };
 };
 
+const fetchMovies = async (endpoint) => (await fetchPage(endpoint)).movies;
+
 export const getPopularMovies = () => fetchMovies("movie/popular");
-export const getAllMovies = () => fetchMovies("discover/movie");
 export const getTrendingMovies = () => fetchMovies("trending/movie/week");
-export const searchMovies = (query) => fetchMovies("search/movie", { query });
+
+// Списки з кнопкою "Load more" повертають { movies, page, hasMore }
+export const getAllMovies = (page = 1) => fetchPage("discover/movie", { page });
+export const searchMovies = (query, page = 1) =>
+  fetchPage("search/movie", { query, page });
 
 // Що менше число, то краще відео нам підходить
 const getVideoPriority = ({ type, iso_639_1, official }) =>

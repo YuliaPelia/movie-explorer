@@ -11,7 +11,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 12px;
   height: 100%;
 }
 
@@ -21,31 +21,77 @@
   letter-spacing: -0.02em;
 }
 
+.logo,
+.logo span {
+  transition: color var(--transition-fast);
+}
+
 .logo span {
   color: var(--color-accent-light);
 }
 
+/* На телефоні меню випадає під шапкою */
 .nav {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  display: none;
+  padding: 8px 20px 16px;
+  border-block: 1px solid var(--color-border);
+  background: var(--color-bg);
+}
+
+.navOpen {
+  display: block;
+  animation: drop 0.2s ease-out;
+}
+
+/* Акаунт на телефоні лежить у меню, на ширших екранах у шапці */
+.accountDesktop {
   display: none;
 }
 
-.menu {
-  display: flex;
-  gap: 4px;
+.accountMobile {
+  margin-top: 8px;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-border);
+}
+
+.menuButton {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  margin-right: -10px;
+  padding: 0;
+  border: none;
+  border-radius: 10px;
+  font-size: 26px;
+  color: var(--color-text);
+  background: none;
+  transition:
+    background-color var(--transition-fast),
+    scale var(--transition-fast);
+}
+
+.menuButton:active {
+  scale: 0.9;
 }
 
 .link {
   display: block;
-  padding: 8px 14px;
+  padding: 12px 0;
   border-radius: 8px;
   font-weight: 500;
-  font-size: 15px;
+  font-size: 18px;
   color: var(--color-muted);
+  transition: color var(--transition-fast);
 }
 
-.link:hover {
-  color: var(--color-text);
-  background: var(--color-surface-raised);
+.link:active {
+  color: var(--color-accent-light);
 }
 
 .tools {
@@ -57,7 +103,84 @@
 }
 
 @media (min-width: 768px) {
+  .container {
+    gap: 16px;
+  }
+
   .nav {
+    position: static;
     display: block;
+    padding: 0;
+    border: none;
+  }
+
+  .menuButton,
+  .accountMobile {
+    display: none;
+  }
+
+  .accountDesktop {
+    display: block;
+    min-width: 0;
+  }
+
+  .menu {
+    display: flex;
+    gap: 4px;
+  }
+
+  .link {
+    position: relative;
+    padding: 8px 14px;
+    font-size: 15px;
+  }
+
+  /* Лінія виростає зліва направо */
+  .link::after {
+    content: "";
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: 4px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--color-accent-light);
+    scale: 0 1;
+    transform-origin: left;
+    transition: scale var(--transition-fast);
+  }
+
+  /* у розмітці меню йде після кнопки, а на екрані стоїть перед пошуком */
+  .tools {
+    order: 1;
+  }
+}
+
+@media (hover: hover) {
+  .link:hover {
+    color: var(--color-text);
+  }
+
+  .link:hover::after {
+    scale: 1 1;
+  }
+
+  .logo:hover {
+    color: var(--color-accent-light);
+  }
+
+  .logo:hover span {
+    color: var(--color-text);
+  }
+
+  .menuButton:hover {
+    background: var(--color-surface-raised);
+  }
+}
+
+@keyframes drop {
+  from {
+    opacity: 0;
+    translate: 0 -8px;
   }
 }

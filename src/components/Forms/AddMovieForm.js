@@ -21,6 +21,7 @@ export default class AddMovieForm extends Component {
         .map((name, index) => ({ id: index, name })),
       image: brokenImage,
       overview: "",
+      isCustom: true,
     });
 
     form.reset();
@@ -32,7 +33,7 @@ export default class AddMovieForm extends Component {
     return (
       <form className={styles.form} onSubmit={this.handleSubmit}>
         <h2 className={styles.title}>Add a movie</h2>
-        <label className={`${styles.field} ${styles.wide}`}>
+        <label className={`field ${styles.wide}`}>
           Title
           {/* pattern не дає надіслати назву лише з пробілів */}
           <input
@@ -45,7 +46,7 @@ export default class AddMovieForm extends Component {
             required
           />
         </label>
-        <label className={`${styles.field} ${styles.wide}`}>
+        <label className={`field ${styles.wide}`}>
           Genres, separated by commas
           <input
             name="genres"
@@ -54,7 +55,7 @@ export default class AddMovieForm extends Component {
             autoComplete="off"
           />
         </label>
-        <label className={styles.field}>
+        <label className="field">
           Year
           <input
             name="year"
@@ -65,7 +66,7 @@ export default class AddMovieForm extends Component {
             required
           />
         </label>
-        <label className={styles.field}>
+        <label className="field">
           Rating, 1 to 10
           <input
             name="rating"
