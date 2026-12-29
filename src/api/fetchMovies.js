@@ -55,6 +55,7 @@ const fetchMovies = async (endpoint, params) => {
 
 export const getPopularMovies = () => fetchMovies("movie/popular");
 export const getAllMovies = () => fetchMovies("discover/movie");
+export const getTrendingMovies = () => fetchMovies("trending/movie/week");
 export const searchMovies = (query) => fetchMovies("search/movie", { query });
 
 // Що менше число, то краще відео нам підходить

@@ -14,3 +14,14 @@
 .heading p {
   color: var(--color-muted);
 }
+
+.icon {
+  margin-right: 12px;
+  font-size: 0.8em;
+}
+
+/* Секція, відокремлена лініями згори та знизу */
+.divided {
+  padding-block: 48px;
+  border-block: 1px solid var(--color-border);
+}

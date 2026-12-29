@@ -1,10 +1,5 @@
+import { navLinks } from "../../constants/navLinks";
 import styles from "./Header.module.css";
-
-const links = [
-  { href: "#home", text: "Home" },
-  { href: "#movies", text: "Movies" },
-  { href: "#favorites", text: "Favorites" },
-];
 
 export default function Header({ children }) {
   return (
@@ -15,7 +10,7 @@ export default function Header({ children }) {
         </a>
         <nav className={styles.nav} aria-label="Main">
           <ul className={styles.menu}>
-            {links.map(({ href, text }) => (
+            {navLinks.map(({ href, text }) => (
               <li key={href}>
                 <a className={styles.link} href={href}>
                   {text}

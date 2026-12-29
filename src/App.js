@@ -7,8 +7,10 @@ import SearchInput from "./components/SearchInput/SearchInput";
 import FeaturedMovie from "./components/FeaturedMovie/FeaturedMovie";
 import SectionMovies from "./components/SectionMovies/SectionMovies";
 import MovieList from "./components/MovieList/MovieList";
+import TrendingMovies from "./components/TrendingMovies/TrendingMovies";
 import UserDetails from "./components/UserDetails/UserDetails";
 import AddMovieForm from "./components/Forms/AddMovieForm";
+import Footer from "./components/Footer/Footer";
 import { getAllMovies, searchMovies } from "./api/fetchMovies";
 
 import "./css/style.css";
@@ -214,6 +216,8 @@ class App extends Component {
             )}
           </SectionMovies>
 
+          <TrendingMovies />
+
           <section className="section">
             <div className="container split">
               <UserDetails
@@ -224,6 +228,8 @@ class App extends Component {
             </div>
           </section>
         </main>
+
+        <Footer />
       </>
     );
   }
