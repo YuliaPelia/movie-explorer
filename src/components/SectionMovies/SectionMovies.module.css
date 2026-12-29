@@ -1,18 +1,16 @@
-.content {
+.heading {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 20px;
   margin-bottom: 28px;
 }
 
-.link {
-  font-family: "Outfit", sans-serif;
-  font-weight: 500;
-  font-size: 14px;
-  line-height: 143%;
-  text-align: center;
-  color: #a78bfa;
-  display: flex;
-  align-items: center;
-  gap: 4px;
+.heading h2 {
+  font-size: clamp(28px, 3.5vw, 40px);
+  line-height: 1.15;
+}
+
+.heading p {
+  color: var(--color-muted);
 }

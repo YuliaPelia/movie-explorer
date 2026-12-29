@@ -1,0 +1,19 @@
+:root {
+  --color-bg: #07091a;
+  --color-surface: #11153a;
+  --color-surface-raised: #1b2050;
+  --color-border: #2b3168;
+  --color-text: #f4f3ff;
+  --color-muted: #a3aed0;
+  --color-accent: #7c3aed;
+  --color-accent-hover: #6d28d9;
+  --color-accent-light: #a78bfa;
+  --color-star: #ffb900;
+  --color-heart: #ff5470;
+
+  /* Обидва шрифти мають кирилицю: назви фільмів приходять українською */
+  --font-display: "Yeseva One", Georgia, serif;
+  --font-body: "Onest", system-ui, sans-serif;
+
+  --header-height: 64px;
+}

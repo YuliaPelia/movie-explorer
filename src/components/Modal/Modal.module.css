@@ -1,0 +1,51 @@
+.modal {
+  width: min(720px, 100% - 32px);
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  color: var(--color-text);
+  background: var(--color-surface);
+  animation: open 0.2s ease-out;
+}
+
+.modal::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgba(7, 9, 26, 0.82);
+}
+
+.wide {
+  composes: modal;
+  /* на низьких екранах відео 16:9 має вміститися по висоті */
+  width: min(1000px, 100% - 32px, (100dvh - 120px) * 16 / 9);
+}
+
+.close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  font-size: 24px;
+  color: var(--color-text);
+  background: transparent;
+}
+
+.close:hover {
+  background: var(--color-surface-raised);
+}
+
+@keyframes open {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}

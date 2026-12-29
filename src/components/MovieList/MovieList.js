@@ -1,30 +1,7 @@
-import MovieCard from "../MovieCard/MovieCard";
-import styles from "./MovieList.module.css";
-import ModalWindow from "../ModalCard/ModalWindow";
 import { Component } from "react";
-
-// export default function MovieList({ movies, favouriteMoviesCounterToggle }) {
-//   return (
-//     <>
-//       <div className="container">
-//         {" "}
-//         <ul className={styles.list}>
-//           {movies.length > 0 &&
-//             movies.map((movie, index) => {
-//               return (
-//                 <MovieCard
-//                   favouriteMoviesCounterToggle={favouriteMoviesCounterToggle}
-//                   card={movie}
-//                   key={index}
-//                 />
-//               );
-//             })}
-//         </ul>
-//       </div>
-//       <ModalWindow />
-//     </>
-//   );
-// }
+import MovieCard from "../MovieCard/MovieCard";
+import ModalWindow from "../ModalCard/ModalWindow";
+import styles from "./MovieList.module.css";
 
 export default class MovieList extends Component {
   state = {
@@ -40,37 +17,24 @@ export default class MovieList extends Component {
   };
 
   render() {
-    const {
-      movies,
-      favoriteMoviesCounterToggle,
-      favoriteMoviesIds = [],
-    } = this.props;
-    console.log(movies);
+    const { movies, favoriteIds, onToggleFavorite } = this.props;
+    const { selectedMovie } = this.state;
 
     return (
       <>
-        <div className="container">
-          {" "}
-          <ul className={styles.list}>
-            {movies.length > 0 &&
-              movies.map((movie, index) => {
-                return (
-                  <MovieCard
-                    favoriteMoviesCounterToggle={favoriteMoviesCounterToggle}
-                    card={movie}
-                    isFavorite={favoriteMoviesIds.includes(movie.id)}
-                    key={index}
-                    onOpenMovie={this.openModal}
-                  />
-                );
-              })}
-          </ul>
-        </div>
-        {this.state.selectedMovie && (
-          <ModalWindow
-            {...this.state.selectedMovie}
-            onClose={this.closeModal}
-          />
+        <ul className={styles.list}>
+          {movies.map((movie) => (
+            <MovieCard
+              key={movie.id}
+              movie={movie}
+              isFavorite={favoriteIds.includes(movie.id)}
+              onToggleFavorite={onToggleFavorite}
+              onOpenMovie={this.openModal}
+            />
+          ))}
+        </ul>
+        {selectedMovie && (
+          <ModalWindow movie={selectedMovie} onClose={this.closeModal} />
         )}
       </>
     );

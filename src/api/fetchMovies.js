@@ -1,63 +1,78 @@
-import brokenIcon from "../assets/images/brokenimage.png";
+import brokenImage from "../assets/images/brokenimage.png";
+
 const TOKEN = process.env.REACT_APP_TMDB_TOKEN;
-const IMAGE_URL = "https://image.tmdb.org/t/p/w500";
 const API_URL = "https://api.themoviedb.org/3/";
+const IMAGE_URL = "https://image.tmdb.org/t/p/";
+const LANGUAGE = "uk-UA";
 
-const request = async function (endpoint, params) {
-  const query = new URLSearchParams(params);
-  try {
-    const response = await fetch(`${API_URL}${endpoint}?${query}`, {
-      headers: {
-        accept: "application/json",
-        Authorization: `Bearer ${TOKEN}`,
-      },
-    });
-    if (!response.ok) {
-      throw new Error(`TMDB відповів зі статусом ${response.status}`);
-    }
-    return response.json();
-  } catch (err) {
-    throw new Error(`TMDB відповів ${err}`);
+const request = async (endpoint, params) => {
+  const query = new URLSearchParams({ language: LANGUAGE, ...params });
+  const response = await fetch(`${API_URL}${endpoint}?${query}`, {
+    headers: {
+      accept: "application/json",
+      Authorization: `Bearer ${TOKEN}`,
+    },
+  });
+  if (!response.ok) {
+    throw new Error(`TMDB відповів зі статусом ${response.status}`);
   }
+  return response.json();
 };
 
-const makeMovieFormat = (movie, genres) => {
-  return {
-    ...movie,
-    image: movie.backdrop_path
-      ? `${IMAGE_URL}${movie.backdrop_path}`
-      : brokenIcon,
-    release: new Date(movie.release_date).getFullYear(),
-    genres: genres.filter((genre) => movie.genre_ids.includes(genre.id)),
-  };
+// Жанри не змінюються, тому завантажуємо їх один раз
+let genresPromise;
+const getGenres = () => {
+  genresPromise ??= request("genre/movie/list")
+    .then((data) => data.genres)
+    .catch((err) => {
+      genresPromise = undefined; // щоб можна було повторити запит
+      throw err;
+    });
+  return genresPromise;
 };
 
-export const getPopularMovie = async () => {
-  const [movies, genresList] = await Promise.all([
-    request("movie/popular", { language: "uk-UA", page: 1 }),
-    request("genre/movie/list", { language: "uk-UA" }),
+const makeMovieFormat = (movie, genres) => ({
+  ...movie,
+  image: movie.poster_path
+    ? `${IMAGE_URL}w500${movie.poster_path}`
+    : brokenImage,
+  backdrop: movie.backdrop_path
+    ? `${IMAGE_URL}w1280${movie.backdrop_path}`
+    : null,
+  release: movie.release_date
+    ? new Date(movie.release_date).getFullYear()
+    : null,
+  genres: genres.filter((genre) => movie.genre_ids.includes(genre.id)),
+});
+
+const fetchMovies = async (endpoint, params) => {
+  const [movies, genres] = await Promise.all([
+    request(endpoint, { page: 1, ...params }),
+    getGenres(),
   ]);
-  return movies.results.map((movie) =>
-    makeMovieFormat(movie, genresList.genres),
-  );
+  return movies.results.map((movie) => makeMovieFormat(movie, genres));
 };
 
-export const getAllMovies = async () => {
-  const [movies, genresList] = await Promise.all([
-    request("discover/movie", { language: "uk-UA", page: 1 }),
-    request("genre/movie/list", { language: "uk-UA" }),
-  ]);
-  return movies.results.map((movie) =>
-    makeMovieFormat(movie, genresList.genres),
-  );
-};
+export const getPopularMovies = () => fetchMovies("movie/popular");
+export const getAllMovies = () => fetchMovies("discover/movie");
+export const searchMovies = (query) => fetchMovies("search/movie", { query });
 
-export const searchMovies = async (searchQuery) => {
-  const [movies, genresList] = await Promise.all([
-    request("search/movie", { language: "uk-UA", page: 1, query: searchQuery }),
-    request("genre/movie/list", { language: "uk-UA" }),
-  ]);
-  return movies.results.map((movie) =>
-    makeMovieFormat(movie, genresList.genres),
-  );
+// Що менше число, то краще відео нам підходить
+const getVideoPriority = ({ type, iso_639_1, official }) =>
+  (type === "Trailer" ? 0 : 4) +
+  (iso_639_1 === "uk" ? 0 : 2) +
+  (official ? 0 : 1);
+
+// Повертає найкращий трейлер або тизер, а якщо їх немає -- null
+export const getTrailer = async (movieId) => {
+  const { results } = await request(`movie/${movieId}/videos`, {
+    include_video_language: "uk,en",
+  });
+  const [trailer = null] = results
+    .filter(
+      ({ site, type }) =>
+        site === "YouTube" && (type === "Trailer" || type === "Teaser"),
+    )
+    .sort((a, b) => getVideoPriority(a) - getVideoPriority(b));
+  return trailer;
 };

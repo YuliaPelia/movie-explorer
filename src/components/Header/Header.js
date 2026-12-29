@@ -1,39 +1,30 @@
 import styles from "./Header.module.css";
 
-export default function Header({ children }) {
-  const links = ["Home", "Movies", "Favorites"];
-  /* Вбудовані стилі - стилі які задаються через атрибут style напряму */
-  let headerStyle;
-  const isAuthorized = true;
+const links = [
+  { href: "#home", text: "Home" },
+  { href: "#movies", text: "Movies" },
+  { href: "#favorites", text: "Favorites" },
+];
 
-  if (isAuthorized) {
-    headerStyle = {
-      backgroundColor: "black",
-    };
-  } else {
-    headerStyle = {
-      backgroundColor: "lightgray",
-    };
-  }
+export default function Header({ children }) {
   return (
-    // <header style={{ padding: "18px 0" }}>
-    <header className={styles.header} style={headerStyle}>
+    <header className={styles.header}>
       <div className={`container ${styles.container}`}>
         <a href="/" className={styles.logo}>
           Movie<span>Explorer</span>
         </a>
-        <ul className={styles.menu}>
-          {links.length > 0 &&
-            links.map((link, index) => (
-              <li key={index}>
-                <a className={styles.link} href={`#${link}`}>
-                  {link}
+        <nav className={styles.nav} aria-label="Main">
+          <ul className={styles.menu}>
+            {links.map(({ href, text }) => (
+              <li key={href}>
+                <a className={styles.link} href={href}>
+                  {text}
                 </a>
               </li>
             ))}
-        </ul>
-
-        {children}
+          </ul>
+        </nav>
+        <div className={styles.tools}>{children}</div>
       </div>
     </header>
   );

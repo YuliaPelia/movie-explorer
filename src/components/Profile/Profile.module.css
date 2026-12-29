@@ -1,39 +1,41 @@
-.profile {
-  border-radius: 100%;
-  width: 32px;
-  height: 32px;
-  background: linear-gradient(135deg, #7c3aed 0%, #3b82f6 100%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: "Outfit", sans-serif;
-  font-weight: 700;
-  font-size: 14px;
-  line-height: 143%;
-  text-align: center;
-  color: white;
-  position: relative;
-}
-.name {
-  font-family: "Outfit", sans-serif;
-  font-weight: 500;
-  font-size: 14px;
-  line-height: 143%;
-  color: white;
-}
 .wrapper {
   display: flex;
   align-items: center;
-  justify-content: center;
   gap: 10px;
 }
+
+.profile {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  font-weight: 700;
+  font-size: 15px;
+  color: #fff;
+  background: var(--color-accent);
+}
+
 .onlineDot {
-  border: 2px solid #07091a;
-  border-radius: 100%;
-  width: 10px;
-  height: 10px;
-  background: #00d492;
   position: absolute;
+  right: -2px;
   bottom: -2px;
-  right: -5px;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--color-bg);
+  border-radius: 50%;
+  background: #00d492;
+}
+
+.name {
+  font-weight: 500;
+}
+
+/* У шапці на телефоні місця вистачає лише на аватар */
+@media (max-width: 767px) {
+  header .name {
+    display: none;
+  }
 }

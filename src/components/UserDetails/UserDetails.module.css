@@ -1,0 +1,32 @@
+.card {
+  padding: 24px;
+  border-radius: 16px;
+  background: var(--color-surface);
+}
+
+.status {
+  margin-top: 8px;
+  color: var(--color-muted);
+}
+
+.stats {
+  display: flex;
+  gap: 32px;
+  margin-top: 24px;
+}
+
+.stats div {
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+.stats dt {
+  font-size: 14px;
+  color: var(--color-muted);
+}
+
+.stats dd {
+  font-family: var(--font-display);
+  font-size: 32px;
+  line-height: 1.2;
+}
