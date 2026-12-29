@@ -1,18 +1,17 @@
 import brokenImage from "../assets/images/brokenimage.png";
 
-const TOKEN = process.env.REACT_APP_TMDB_TOKEN;
-const API_URL = "https://api.themoviedb.org/3/";
+// Запити йдуть через нашу серверну функцію api/tmdb.js, токен знає лише вона
+const API_URL = "/api/tmdb";
 const IMAGE_URL = "https://image.tmdb.org/t/p/";
 const LANGUAGE = "uk-UA";
 
 const request = async (endpoint, params) => {
-  const query = new URLSearchParams({ language: LANGUAGE, ...params });
-  const response = await fetch(`${API_URL}${endpoint}?${query}`, {
-    headers: {
-      accept: "application/json",
-      Authorization: `Bearer ${TOKEN}`,
-    },
+  const query = new URLSearchParams({
+    path: endpoint,
+    language: LANGUAGE,
+    ...params,
   });
+  const response = await fetch(`${API_URL}?${query}`);
   if (!response.ok) {
     throw new Error(`TMDB відповів зі статусом ${response.status}`);
   }
