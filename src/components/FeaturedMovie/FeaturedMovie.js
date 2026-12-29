@@ -31,6 +31,8 @@ export default class FeaturedMovie extends Component {
     } catch (err) {
       // Без банера сторінка працює, помилку покаже список фільмів
       console.error(err);
+    } finally {
+      this.props.onReady();
     }
   };
 

@@ -1,6 +1,7 @@
 import React, { Component } from "react";
 import debounce from "lodash/debounce";
 
+import { hidePreloader } from "./utils/preloader";
 import Header from "./components/Header/Header";
 import Profile from "./components/Profile/Profile";
 import SearchInput from "./components/SearchInput/SearchInput";
@@ -16,9 +17,11 @@ import { getAllMovies, searchMovies } from "./api/fetchMovies";
 import "./css/style.css";
 
 const SEARCH_DELAY = 400;
+const PRELOADER_TIMEOUT = 8000;
 
 class App extends Component {
   moviesRef = React.createRef();
+  readyParts = new Set();
 
   //? Коли ми будемо оновлювати стан -- буде відбуватися ререндер з актуальними змінами
   state = {
@@ -38,11 +41,26 @@ class App extends Component {
 
   componentDidMount() {
     this.loadMovies();
+    // Якщо мережа дуже повільна, не тримаємо користувача на прелоадері
+    this.preloaderTimerId = setTimeout(hidePreloader, PRELOADER_TIMEOUT);
   }
 
   componentWillUnmount() {
     this.debouncedSearch.cancel();
+    clearTimeout(this.preloaderTimerId);
   }
+
+  // Прелоадер зникає, коли завантажились (або впали з помилкою) обидві частини
+  markReady = (part) => {
+    this.readyParts.add(part);
+    if (this.readyParts.has("hero") && this.readyParts.has("movies")) {
+      hidePreloader();
+    }
+  };
+
+  handleHeroReady = () => {
+    this.markReady("hero");
+  };
 
   loadMovies = async () => {
     this.setState({ isLoading: true, error: false });
@@ -52,6 +70,8 @@ class App extends Component {
     } catch (err) {
       console.error(err);
       this.setState({ error: true, isLoading: false });
+    } finally {
+      this.markReady("movies");
     }
   };
 
@@ -188,6 +208,7 @@ class App extends Component {
           <FeaturedMovie
             favoriteIds={favoriteIds}
             onToggleFavorite={this.toggleFavorite}
+            onReady={this.handleHeroReady}
           />
 
           <SectionMovies

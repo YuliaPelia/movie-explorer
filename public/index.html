@@ -42,9 +42,84 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Onest:wght@400..700&family=Yeseva+One&display=swap"
     />
+
+    <!-- Стилі прелоадера тут, щоб він з'явився до завантаження CSS і JS -->
+    <style>
+      body {
+        background: #07091a;
+      }
+      #preloader {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        display: grid;
+        place-items: center;
+        background: #07091a;
+        transition:
+          opacity 0.3s,
+          visibility 0.3s;
+      }
+      #preloader.is-hidden {
+        opacity: 0;
+        visibility: hidden;
+      }
+      .preloader-posters {
+        position: relative;
+        width: 72px;
+        height: 108px;
+      }
+      .preloader-poster {
+        position: absolute;
+        inset: 0;
+        border-radius: 12px;
+        background: #7c3aed;
+      }
+      .preloader-poster svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+      .preloader-left {
+        background: #2b3168;
+        transform: translateX(-34px) rotate(-12deg);
+        animation: preloader-left 1.4s ease-in-out infinite alternate;
+      }
+      .preloader-right {
+        background: #a78bfa;
+        transform: translateX(34px) rotate(12deg);
+        animation: preloader-right 1.4s ease-in-out infinite alternate;
+      }
+      /* Постери виїжджають з-за центрального, як віяло */
+      @keyframes preloader-left {
+        from {
+          transform: none;
+        }
+      }
+      @keyframes preloader-right {
+        from {
+          transform: none;
+        }
+      }
+    </style>
+    <noscript>
+      <style>
+        #preloader {
+          display: none;
+        }
+      </style>
+    </noscript>
   </head>
   <body>
     <noscript>You need to enable JavaScript to run this app.</noscript>
+    <div id="preloader" role="status" aria-label="Loading Movie Explorer">
+      <div class="preloader-posters" aria-hidden="true">
+        <div class="preloader-poster preloader-left"></div>
+        <div class="preloader-poster preloader-right"></div>
+        <div class="preloader-poster">
+          <svg viewBox="0 0 32 32"><path d="M12 9.5v13l11-6.5z" fill="#fff" /></svg>
+        </div>
+      </div>
+    </div>
     <div id="root"></div>
   </body>
 </html>
